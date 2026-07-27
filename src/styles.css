@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  /* ---- Couleurs officielles ImmoPro ---- */
+  --color-primary: #2563EB;
+  --color-primary-dark: #1E3A8A;
+  --color-primary-soft: #DBEAFE;
+  --color-surface: #F8FAFC;
+  --color-ink: #1E293B;
+  --color-muted: #64748B;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  /* ---- Typographie ---- */
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* ---- Ombres douces ---- */
+  --shadow-card: 0 1px 3px rgb(30 58 138 / 0.06), 0 4px 14px rgb(30 58 138 / 0.04);
+  --shadow-card-hover: 0 8px 30px rgb(30 58 138 / 0.12);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* ============ Mode sombre ============ */
+.dark {
+  --color-surface: #0F172A;
+  --color-ink: #E2E8F0;
+  --color-muted: #94A3B8;
+  --color-primary-soft: rgb(37 99 235 / 0.18);
+  color-scheme: dark;
+}
+/* bg-white et bordures ne passent pas par nos variables : on les surcharge */
+.dark .bg-white { background-color: #1E293B; }
+.dark .border-slate-200 { border-color: #334155; }
+.dark .border-surface { border-color: #334155; }
